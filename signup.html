@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up</title>
+  <!-- Tailwind CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css" />
+  <!-- Custom Styles -->
+  <style>
+    .bg-custom-main {
+      background-color: #152b56;
+    }
+    .bg-custom-accent {
+      background-color: #2A7DA7;
+    }
+    .text-custom-main {
+      color: #152b56;
+    }
+    .text-custom-accent {
+      color: #2A7DA7;
+    }
+    .border-custom-accent {
+      border-color: #2A7DA7;
+    }
+    .hover\:bg-custom-accent:hover {
+      background-color: #2A7DA7;
+    }
+    .spinner {
+      border: 4px solid rgba(0, 0, 0, 0.1);
+      border-left-color: #2A7DA7;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    body {
+      background-image: url('/The\ Finance\ Super\ App™\ -\ M1_files/M1_home_hero_v03-720x1024.png');
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+  </style>
+
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+    (function () {
+      var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+      s1.async = true;
+      s1.src = 'https://embed.tawk.to/67d5c0ffb79f74190dcb9ccb/1imdfjpfv';
+      s1.charset = 'UTF-8';
+      s1.setAttribute('crossorigin', '*');
+      s0.parentNode.insertBefore(s1, s0);
+    })();
+  </script>
+  <!--End of Tawk.to Script-->
+</head>
+<body class="bg-custom-main flex items-center justify-center h-screen">
+  <div class="bg-white p-8 rounded-lg shadow-md w-96">
+    <h1 class="text-3xl font-bold mb-6 text-center text-custom-main">Account Registration</h1>
+    <form id="signup-form" class="space-y-4">
+      <!-- Username -->
+      <div>
+        <input
+          type="text"
+          id="username"
+          placeholder="Enter Your Username"
+          class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-custom-accent"
+          required
+        >
+        <p id="username-error" class="text-red-500 text-sm mt-1 hidden">Username is required.</p>
+      </div>
+
+      <!-- Email -->
+      <div>
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter Your E-mail"
+          class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-custom-accent"
+          required
+        >
+        <p id="email-error" class="text-red-500 text-sm mt-1 hidden">Please enter a valid email.</p>
+      </div>
+
+      <!-- Phone Number -->
+      <div>
+        <input
+          type="tel"
+          id="phone"
+          placeholder="Example: +44 .... ....."
+          class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-custom-accent"
+          required
+        >
+        <p id="phone-error" class="text-red-500 text-sm mt-1 hidden">Please enter a valid phone number.</p>
+      </div>
+
+      <!-- Password -->
+      <div class="relative">
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter Your Password"
+          class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-custom-accent"
+          required
+          minlength="6"
+        >
+        <!-- Show/Hide Password Toggle Button -->
+        <button
+          type="button"
+          id="toggle-password"
+          class="absolute inset-y-0 right-0 px-3 py-2 text-gray-500 hover:text-custom-accent focus:outline-none"
+        >
+          <i class="bi bi-eye"></i> <!-- Bootstrap Icons Eye Icon -->
+        </button>
+        <p id="password-error" class="text-red-500 text-sm mt-1 hidden">Password must be at least 6 characters.</p>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="relative">
+        <input
+          type="password"
+          id="confirm-password"
+          placeholder="Re-type Your Password"
+          class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-custom-accent"
+          required
+        >
+        <!-- Show/Hide Confirm Password Toggle Button -->
+        <button
+          type="button"
+          id="toggle-confirm-password"
+          class="absolute inset-y-0 right-0 px-3 py-2 text-gray-500 hover:text-custom-accent focus:outline-none"
+        >
+          <i class="bi bi-eye"></i> <!-- Bootstrap Icons Eye Icon -->
+        </button>
+        <p id="confirm-password-error" class="text-red-500 text-sm mt-1 hidden">Passwords do not match.</p>
+      </div>
+
+      <!-- Legal Terms Checkbox -->
+      <div class="flex items-center">
+        <input
+          type="checkbox"
+          id="terms"
+          class="mr-2"
+          required
+        >
+        <label for="terms" class="text-sm text-gray-600">
+          I have read and accepted the <a href="#" class="text-custom-accent hover:underline">legal terms</a>.
+        </label>
+      </div>
+      <p id="terms-error" class="text-red-500 text-sm mt-1 hidden">You must accept the legal terms.</p>
+
+      <!-- Sign Up Button -->
+      <button
+        type="submit"
+        id="signup-button"
+        class="w-full bg-custom-accent text-white p-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-custom-accent flex items-center justify-center"
+      >
+        <span id="button-text">Sign Up</span>
+        <div id="spinner" class="spinner hidden"></div>
+      </button>
+    </form>
+
+    <!-- Error Message -->
+    <p id="form-error" class="text-red-500 text-sm mt-4 text-center hidden"></p>
+  </div>
+
+  <!-- Firebase v9+ Modular Import -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
+
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyBbSnI5rUMm4c58walIGshmHmU3nCVO2ZM",
+      authDomain: "m1fx-4fe94.firebaseapp.com",
+      databaseURL: "https://m1fx-4fe94-default-rtdb.firebaseio.com",
+      projectId: "m1fx-4fe94",
+      storageBucket: "m1fx-4fe94.firebasestorage.app",
+      messagingSenderId: "714032118328",
+      appId: "1:714032118328:web:6daeb90670f3738105c4cd",
+      measurementId: "G-D0X9SS5H87"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app); // Initialize Firestore
+
+    // DOM elements
+    const signupForm = document.getElementById('signup-form');
+    const usernameInput = document.getElementById('username');
+    const emailInput = document.getElementById('email');
+    const phoneInput = document.getElementById('phone');
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirm-password');
+    const termsCheckbox = document.getElementById('terms');
+    const signupButton = document.getElementById('signup-button');
+    const buttonText = document.getElementById('button-text');
+    const spinner = document.getElementById('spinner');
+    const formError = document.getElementById('form-error');
+
+    // Error elements
+    const usernameError = document.getElementById('username-error');
+    const emailError = document.getElementById('email-error');
+    const phoneError = document.getElementById('phone-error');
+    const passwordError = document.getElementById('password-error');
+    const confirmPasswordError = document.getElementById('confirm-password-error');
+    const termsError = document.getElementById('terms-error');
+
+    // Handle form submission
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Reset errors
+      usernameError.classList.add('hidden');
+      emailError.classList.add('hidden');
+      phoneError.classList.add('hidden');
+      passwordError.classList.add('hidden');
+      confirmPasswordError.classList.add('hidden');
+      termsError.classList.add('hidden');
+      formError.classList.add('hidden');
+
+      // Validate fields
+      let isValid = true;
+
+      // Username
+      if (!usernameInput.value.trim()) {
+        usernameError.classList.remove('hidden');
+        isValid = false;
+      }
+
+      // Email
+      if (!validateEmail(emailInput.value.trim())) {
+        emailError.classList.remove('hidden');
+        isValid = false;
+      }
+
+      // Phone Number
+      if (!validatePhone(phoneInput.value.trim())) {
+        phoneError.classList.remove('hidden');
+        isValid = false;
+      }
+
+      // Password
+      if (passwordInput.value.length < 6) {
+        passwordError.classList.remove('hidden');
+        isValid = false;
+      }
+
+      // Confirm Password
+      if (passwordInput.value !== confirmPasswordInput.value) {
+        confirmPasswordError.classList.remove('hidden');
+        isValid = false;
+      }
+
+      // Terms and Conditions
+      if (!termsCheckbox.checked) {
+        termsError.classList.remove('hidden');
+        isValid = false;
+      }
+
+      // If valid, proceed with Firebase signup
+      if (isValid) {
+        // Show loading spinner
+        buttonText.classList.add('hidden');
+        spinner.classList.remove('hidden');
+        signupButton.disabled = true;
+
+        try {
+          // Create user with Firebase
+          const userCredential = await createUserWithEmailAndPassword(
+            auth,
+            emailInput.value.trim(),
+            passwordInput.value.trim()
+          );
+
+          // Save user data in Firestore
+          const user = userCredential.user;
+          await setDoc(doc(db, 'users', user.uid), {
+            uid: user.uid,
+            username: usernameInput.value.trim(),
+            email: emailInput.value.trim(),
+            phone: phoneInput.value.trim(),
+            balance: 0, // Initial balance
+            transactions: [], // Initialize empty transactions array
+            createdAt: new Date()
+          });
+
+          alert('Signup successful!');
+          window.location.href = "/dashboard.html"; // Redirect to dashboard
+        } catch (error) {
+          // Handle Firebase errors
+          formError.textContent = getFirebaseErrorMessage(error.code);
+          formError.classList.remove('hidden');
+        } finally {
+          // Hide loading spinner
+          buttonText.classList.remove('hidden');
+          spinner.classList.add('hidden');
+          signupButton.disabled = false;
+        }
+      }
+    });
+
+    // Helper functions
+    function validateEmail(email) {
+      const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return regex.test(email);
+    }
+
+    function validatePhone(phone) {
+      const regex = /^\+?[0-9\s-]{10,}$/;
+      return regex.test(phone);
+    }
+
+    function getFirebaseErrorMessage(errorCode) {
+      switch (errorCode) {
+        case 'auth/email-already-in-use':
+          return 'Email is already in use.';
+        case 'auth/invalid-email':
+          return 'Invalid email address.';
+        case 'auth/weak-password':
+          return 'Password is too weak.';
+        default:
+          return 'An error occurred. Please try again.';
+      }
+    }
+
+    // Toggle password visibility
+    const togglePasswordButton = document.getElementById('toggle-password');
+    togglePasswordButton.addEventListener('click', () => {
+      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordInput.setAttribute('type', type);
+
+      // Change the eye icon based on password visibility
+      const eyeIcon = togglePasswordButton.querySelector('i');
+      if (type === 'password') {
+        eyeIcon.classList.remove('bi-eye-slash');
+        eyeIcon.classList.add('bi-eye');
+      } else {
+        eyeIcon.classList.remove('bi-eye');
+        eyeIcon.classList.add('bi-eye-slash');
+      }
+    });
+
+    // Toggle confirm password visibility
+    const toggleConfirmPasswordButton = document.getElementById('toggle-confirm-password');
+    toggleConfirmPasswordButton.addEventListener('click', () => {
+      const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      confirmPasswordInput.setAttribute('type', type);
+
+      // Change the eye icon based on password visibility
+      const eyeIcon = toggleConfirmPasswordButton.querySelector('i');
+      if (type === 'password') {
+        eyeIcon.classList.remove('bi-eye-slash');
+        eyeIcon.classList.add('bi-eye');
+      } else {
+        eyeIcon.classList.remove('bi-eye');
+        eyeIcon.classList.add('bi-eye-slash');
+      }
+    });
+  </script>
+</body>
+</html>

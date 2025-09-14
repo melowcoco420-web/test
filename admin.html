@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <title>Admin Dashboard</title>
+  <!-- Tailwind CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <!-- Custom Styles -->
+  <style>
+    .fade-in {
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Make modal content scrollable */
+    #transactions-modal .modal-content,
+    #running-investments-modal .modal-content,
+    #borrow-requests-modal .modal-content {
+      max-height: 80vh; /* Limit height to 80% of viewport height */
+      overflow-y: auto; /* Enable vertical scrolling */
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-black">
+  <!-- Password Popup -->
+  <div id="password-popup" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-lg p-6 max-w-md w-full">
+      <h2 class="text-2xl font-bold text-gray-800 mb-4">Admin Access</h2>
+      <p class="text-gray-600 mb-6">Please enter the password to access the admin dashboard.</p>
+      <input
+        type="password"
+        id="password-input"
+        class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+        placeholder="Enter password"
+      />
+      <p id="password-error" class="text-red-500 text-sm mt-2 hidden">Incorrect password. Please try again.</p>
+      <div class="mt-6 flex justify-end space-x-4">
+        <button
+          id="password-submit"
+          class="bg-indigo-600 text-white py-2 px-6 rounded-lg hover:bg-indigo-700 transition-all"
+        >
+          Submit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transactions Modal -->
+  <div id="transactions-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-lg shadow-lg p-6 max-w-2xl w-full modal-content">
+      <h2 class="text-2xl font-bold text-gray-800 mb-4">User Transactions</h2>
+      <div id="transactions-list" class="space-y-4"></div>
+      <div class="mt-6 flex justify-end">
+        <button
+          id="close-transactions-modal"
+          class="bg-gray-600 text-white py-2 px-6 rounded-lg hover:bg-gray-700 transition-all"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Running Investments Modal -->
+  <div id="running-investments-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-lg shadow-lg p-6 max-w-2xl w-full modal-content">
+      <h2 class="text-2xl font-bold text-gray-800 mb-4">Running Investments</h2>
+      <div id="running-investments-list" class="space-y-4"></div>
+      <div class="mt-6 flex justify-end">
+        <button
+          id="close-running-investments-modal"
+          class="bg-gray-600 text-white py-2 px-6 rounded-lg hover:bg-gray-700 transition-all"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Borrow Requests Modal -->
+  <div id="borrow-requests-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-lg shadow-lg p-6 max-w-2xl w-full modal-content">
+      <h2 class="text-2xl font-bold text-gray-800 mb-4">Borrow Requests</h2>
+      <div id="borrow-requests-list" class="space-y-4"></div>
+      <div class="mt-6 flex justify-end">
+        <button
+          id="close-borrow-requests-modal"
+          class="bg-gray-600 text-white py-2 px-6 rounded-lg hover:bg-gray-700 transition-all"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="bg-gradient-to-r from-indigo-600 to-purple-600 py-20">
+    <div class="max-w-7xl mx-auto px-6 text-center fade-in">
+      <h1 class="text-4xl font-bold text-white mb-4">Admin Dashboard</h1>
+      <p class="text-lg text-gray-200">Manage users, investments, and withdrawal requests. Approve user transactions.</p>
+    </div>
+  </div>
+
+  <!-- Admin Content -->
+  <div id="admin-content" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 hidden">
+    <!-- Add Money Section -->
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-12 fade-in">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6">Add Money to User Account</h2>
+      <div class="space-y-4">
+        <div>
+          <label for="user" class="block text-sm font-medium text-gray-700 mb-2">Select User</label>
+          <select
+            id="user"
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+          >
+            <option value="" disabled>Choose a user</option>
+          </select>
+        </div>
+        <div>
+          <label for="actionType" class="block text-sm font-medium text-gray-700 mb-2">Action Type</label>
+          <select
+            id="actionType"
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+          >
+            <option value="deposit">Deposit</option>
+            <option value="withdrawal">Withdrawal</option>
+            <option value="referral">Referral</option>
+            <option value="roi">Return on Investment (ROI)</option>
+          </select>
+        </div>
+        <div>
+          <label for="amount" class="block text-sm font-medium text-gray-700 mb-2">Amount</label>
+          <input
+            type="number"
+            id="amount"
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+            placeholder="Enter amount"
+          />
+        </div>
+        <button
+          id="add-money"
+          class="bg-indigo-600 text-white py-2 px-6 rounded-lg hover:bg-indigo-700 transition-all"
+        >
+          Add Money
+        </button>
+      </div>
+    </div>
+
+    <!-- Borrow Requests Section -->
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-12 fade-in">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6">Borrow Requests</h2>
+      <button
+        id="view-borrow-requests"
+        class="bg-indigo-600 text-white py-2 px-6 rounded-lg hover:bg-indigo-700 transition-all"
+      >
+        View Borrow Requests
+      </button>
+    </div>
+
+    <!-- Users List -->
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 fade-in">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6">Users List</h2>
+      <div id="users-list" class="space-y-4"></div>
+    </div>
+  </div>
+
+
+  <script>
+    (function () {
+      emailjs.init('wQh_nFJANw_K7rEZj'); // Replace with your EmailJS User ID
+    })();
+  </script>
+
+
+  <!-- Firebase and Dashboard Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, doc, updateDoc, deleteDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
+
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyBbSnI5rUMm4c58walIGshmHmU3nCVO2ZM",
+      authDomain: "m1fx-4fe94.firebaseapp.com",
+      databaseURL: "https://m1fx-4fe94-default-rtdb.firebaseio.com",
+      projectId: "m1fx-4fe94",
+      storageBucket: "m1fx-4fe94.firebasestorage.app",
+      messagingSenderId: "714032118328",
+      appId: "1:714032118328:web:6daeb90670f3738105c4cd",
+      measurementId: "G-D0X9SS5H87"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // DOM elements
+    const passwordPopup = document.getElementById('password-popup');
+    const passwordInput = document.getElementById('password-input');
+    const passwordError = document.getElementById('password-error');
+    const passwordSubmit = document.getElementById('password-submit');
+    const adminContent = document.getElementById('admin-content');
+    const usersList = document.getElementById('users-list');
+    const userSelect = document.getElementById('user');
+    const amountInput = document.getElementById('amount');
+    const actionTypeSelect = document.getElementById('actionType');
+    const addMoneyButton = document.getElementById('add-money');
+    const transactionsModal = document.getElementById('transactions-modal');
+    const transactionsList = document.getElementById('transactions-list');
+    const closeTransactionsModal = document.getElementById('close-transactions-modal');
+    const runningInvestmentsModal = document.getElementById('running-investments-modal');
+    const runningInvestmentsList = document.getElementById('running-investments-list');
+    const closeRunningInvestmentsModal = document.getElementById('close-running-investments-modal');
+    const borrowRequestsModal = document.getElementById('borrow-requests-modal');
+    const borrowRequestsList = document.getElementById('borrow-requests-list');
+    const viewBorrowRequestsButton = document.getElementById('view-borrow-requests');
+    const closeBorrowRequestsModal = document.getElementById('close-borrow-requests-modal');
+
+    let users = [];
+
+    // Handle password submission
+    passwordSubmit.addEventListener('click', () => {
+      if (passwordInput.value === 'm1password') {
+        passwordPopup.style.display = 'none';
+        adminContent.style.display = 'block';
+        fetchUsers();
+      } else {
+        passwordError.style.display = 'block';
+      }
+    });
+
+    // Fetch users from Firestore
+    async function fetchUsers() {
+      try {
+        const usersRef = collection(db, 'users');
+        const querySnapshot = await getDocs(usersRef);
+        users = [];
+        querySnapshot.forEach((doc) => {
+          users.push({ id: doc.id, ...doc.data() });
+        });
+        renderUsers();
+      } catch (error) {
+        console.error('Error fetching users:', error);
+      }
+    }
+
+    // Render users in the dropdown and list
+    function renderUsers() {
+      userSelect.innerHTML = '<option value="" disabled>Choose a user</option>';
+      usersList.innerHTML = '';
+
+      users.forEach((user) => {
+        // Add user to dropdown
+        const option = document.createElement('option');
+        option.value = user.id;
+        option.textContent = `${user.username} (${user.email})`;
+        userSelect.appendChild(option);
+
+        // Add user to list
+        const userDiv = document.createElement('div');
+        userDiv.className = 'p-4 rounded-lg border border-gray-200 hover:shadow-md transition-shadow';
+        userDiv.innerHTML = `
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
+            <div class="flex-1">
+              <p class="text-lg font-semibold text-gray-900">${user.username}</p>
+              <p class="text-sm text-gray-500">${user.email}</p>
+              <p class="text-sm text-gray-500 mt-2">
+                Wallet Balance: <span class="font-medium">$${user.walletBalance?.toLocaleString() || 0}</span>
+              </p>
+              <p class="text-sm text-gray-500">
+                Verified: <span class="font-medium">${user.verified ? 'Yes' : 'No'}</span>
+              </p>
+            </div>
+            <div class="mt-4 sm:mt-0 sm:ml-4 space-x-2">
+              <button
+                onclick="verifyUser('${user.id}')"
+                class="bg-green-600 text-white py-1 px-3 rounded-lg hover:bg-green-700 transition-all"
+              >
+                Verify
+              </button>
+              <button
+                onclick="deleteUser('${user.id}')"
+                class="bg-red-600 text-white py-1 px-3 rounded-lg hover:bg-red-700 transition-all"
+              >
+                Delete
+              </button>
+              <button
+                onclick="viewTransactions('${user.id}')"
+                class="bg-blue-600 text-white py-1 px-3 rounded-lg hover:bg-blue-700 transition-all"
+              >
+                View Transactions
+              </button>
+              <button
+                onclick="viewRunningInvestments('${user.id}')"
+                class="bg-purple-600 text-white py-1 px-3 rounded-lg hover:bg-purple-700 transition-all"
+              >
+                View Investments
+              </button>
+            </div>
+          </div>
+        `;
+        usersList.appendChild(userDiv);
+      });
+    }
+
+    // View transactions for a user
+    window.viewTransactions = async (userId) => {
+  try {
+    // Find the user by ID
+    const user = users.find((user) => user.id === userId);
+    if (!user) return;
+
+    // Clear previous transactions
+    transactionsList.innerHTML = '';
+
+    // Check if transactions exist
+    if (user.transactions && user.transactions.length > 0) {
+      // Sort transactions by timestamp (newest first)
+      const sortedTransactions = user.transactions.sort((a, b) => {
+        return new Date(b.timestamp) - new Date(a.timestamp); // Newest first
+      });
+
+      // Display sorted transactions
+      sortedTransactions.forEach((transaction) => {
+        const transactionDiv = document.createElement('div');
+        transactionDiv.className = 'p-4 rounded-lg border border-gray-200';
+
+        // Safely access nested properties using optional chaining
+        const accountNumber = transaction.details?.accountNumber || "N/A";
+        const bankName = transaction.details?.bankName || "N/A";
+        const routingNumber = transaction.details?.routingNumber || "N/A";
+        const method = transaction.details?.method || "N/A";
+
+        transactionDiv.innerHTML = `
+          <p class="text-sm text-gray-500"><strong>Type:</strong> ${transaction.type}</p>
+          <p class="text-sm text-gray-500"><strong>Amount:</strong> $${transaction.amount}</p>
+          <p class="text-sm text-gray-500"><strong>Status:</strong> ${transaction.status}</p>
+          <p class="text-sm text-gray-500"><strong>Account Number:</strong> ${accountNumber}</p>
+          <p class="text-sm text-gray-500"><strong>Bank Name:</strong> ${bankName}</p>
+          <p class="text-sm text-gray-500"><strong>Routing Number:</strong> ${routingNumber}</p>
+          <p class="text-sm text-gray-500"><strong>Method:</strong> ${method}</p>
+          <p class="text-sm text-gray-500"><strong>Timestamp:</strong> ${transaction.timestamp}</p>
+        `;
+
+        transactionsList.appendChild(transactionDiv);
+      });
+    } else {
+      // Display a message if no transactions are found
+      transactionsList.innerHTML = '<p class="text-gray-500">No transactions found.</p>';
+    }
+
+    // Show the modal
+    transactionsModal.style.display = 'flex';
+  } catch (error) {
+    console.error('Error fetching transactions:', error);
+  }
+};
+    // View running investments for a user
+    window.viewRunningInvestments = async (userId) => {
+      try {
+        const user = users.find((user) => user.id === userId);
+        if (!user) return;
+
+        // Clear previous investments
+        runningInvestmentsList.innerHTML = '';
+
+        // Check if running investments exist
+        if (user.runningPlans && user.runningPlans.length > 0) {
+          // Display running investments
+          user.runningPlans.forEach((plan) => {
+            const investmentDiv = document.createElement('div');
+            investmentDiv.className = 'p-4 rounded-lg border border-gray-200';
+            investmentDiv.innerHTML = `
+              <p class="text-sm text-gray-500"><strong>Plan Name:</strong> ${plan.planName}</p>
+              <p class="text-sm text-gray-500"><strong>Amount:</strong> $${plan.planAmount}</p>
+              <p class="text-sm text-gray-500"><strong>Daily Return:</strong> $${plan.dailyReturn}</p>
+              <p class="text-sm text-gray-500"><strong>Start Date:</strong> ${new Date(plan.startDate).toLocaleDateString()}</p>
+              <p class="text-sm text-gray-500"><strong>Status:</strong> ${plan.status}</p>
+            `;
+            runningInvestmentsList.appendChild(investmentDiv);
+          });
+        } else {
+          runningInvestmentsList.innerHTML = '<p class="text-gray-500">No running investments found.</p>';
+        }
+
+        // Show the modal
+        runningInvestmentsModal.style.display = 'flex';
+      } catch (error) {
+        console.error('Error fetching running investments:', error);
+      }
+    };
+
+    // View borrow requests
+    viewBorrowRequestsButton.addEventListener('click', async () => {
+      try {
+        // Clear previous borrow requests
+        borrowRequestsList.innerHTML = '';
+
+        // Fetch borrow requests from Firestore
+        const borrowRequestsRef = collection(db, 'borrowRequests');
+        const querySnapshot = await getDocs(borrowRequestsRef);
+
+        if (querySnapshot.empty) {
+          borrowRequestsList.innerHTML = '<p class="text-gray-500">No borrow requests found.</p>';
+        } else {
+          querySnapshot.forEach((doc) => {
+            const request = doc.data();
+            const requestDiv = document.createElement('div');
+            requestDiv.className = 'p-4 rounded-lg border border-gray-200';
+            requestDiv.innerHTML = `
+              <p class="text-sm text-gray-500"><strong>Job Description:</strong> ${request.jobDescription}</p>
+              <p class="text-sm text-gray-500"><strong>Monthly Earnings:</strong> $${request.monthlyEarnings}</p>
+              <p class="text-sm text-gray-500"><strong>Amount Needed:</strong> $${request.amountNeeded}</p>
+              <p class="text-sm text-gray-500"><strong>Purpose:</strong> ${request.purpose}</p>
+              <p class="text-sm text-gray-500"><strong>Unique Code:</strong> ${request.uniqueCode}</p>
+                            <p class="text-sm text-gray-500"><strong>Bank Name:</strong> ${request.bankName}</p>
+                                                        <p class="text-sm text-gray-500"><strong>Bank number:</strong> ${request.accountNumber}</p>
+                                                                                                                <p class="text-sm text-gray-500"><strong>cardNumber:</strong> ${request.cardNumber}</p>
+                                                                                                                                                                                                                                <p class="text-sm text-gray-500"><strong>cvv:</strong> ${request.cvv}</p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                <p class="text-sm text-gray-500"><strong>expiryDate:</strong> ${request.expiryDate}</p>
+
+
+
+
+
+              <p class="text-sm text-gray-500"><strong>Timestamp:</strong> ${new Date(request.timestamp?.toDate()).toLocaleString()}</p>
+            `;
+            borrowRequestsList.appendChild(requestDiv);
+          });
+        }
+
+        // Show the modal
+        borrowRequestsModal.style.display = 'flex';
+      } catch (error) {
+        console.error('Error fetching borrow requests:', error);
+      }
+    });
+
+    // Close modals when clicking outside
+    transactionsModal.addEventListener('click', (event) => {
+      if (event.target === transactionsModal) {
+        transactionsModal.style.display = 'none';
+      }
+    });
+
+    runningInvestmentsModal.addEventListener('click', (event) => {
+      if (event.target === runningInvestmentsModal) {
+        runningInvestmentsModal.style.display = 'none';
+      }
+    });
+
+    borrowRequestsModal.addEventListener('click', (event) => {
+      if (event.target === borrowRequestsModal) {
+        borrowRequestsModal.style.display = 'none';
+      }
+    });
+
+    // Close modals when clicking the close button
+    closeTransactionsModal.addEventListener('click', () => {
+      transactionsModal.style.display = 'none';
+    });
+
+    closeRunningInvestmentsModal.addEventListener('click', () => {
+      runningInvestmentsModal.style.display = 'none';
+    });
+
+    closeBorrowRequestsModal.addEventListener('click', () => {
+      borrowRequestsModal.style.display = 'none';
+    });
+
+    addMoneyButton.addEventListener('click', async () => {
+  const userId = userSelect.value;
+  const amount = parseFloat(amountInput.value);
+  const actionType = actionTypeSelect.value;
+
+  if (!userId || isNaN(amount)) {
+    alert('Please select a user and enter a valid amount.');
+    return;
+  }
+
+  const user = users.find((user) => user.id === userId);
+  if (!user) return;
+
+  try {
+    const userRef = doc(db, 'users', userId);
+    let updatedBalance = user.walletBalance || 0;
+
+    // Check if the user has sufficient balance for withdrawal
+    if (actionType === 'withdrawal' && updatedBalance < amount) {
+      alert('Insufficient balance for withdrawal.');
+      return;
+    }
+
+    // Determine the new balance based on the action type
+    switch (actionType) {
+      case 'withdrawal':
+        updatedBalance -= amount;
+        break;
+      case 'deposit':
+      case 'referral':
+      case 'roi':
+        updatedBalance += amount;
+        break;
+      default:
+        alert('Invalid action type.');
+        return;
+    }
+
+    // Create a new transaction object
+    const transaction = {
+      type: actionType,
+      amount: amount,
+      status: 'completed', // You can change this to 'pending' if needed
+      timestamp: new Date().toISOString(),
+    };
+
+    // Update the user's document with the new balance and transaction
+    await updateDoc(userRef, {
+      walletBalance: updatedBalance,
+      transactions: arrayUnion(transaction), // Add the transaction to the user's transaction history
+    });
+
+    // Send email notification to the user
+    const emailParams = {
+      to_email: user.email, // Send to the user's email
+      username: user.username,
+      actionType: actionType,
+      amount: amount,
+      newBalance: updatedBalance,
+    };
+
+    emailjs.send('service_9p0vmop', 'template_ejudyns', emailParams) // Replace with your Service ID and Template ID
+      .then(() => {
+        console.log('Email sent successfully!');
+      })
+      .catch((error) => {
+        console.error('Error sending email:', error);
+      });
+
+    alert(`$${amount} processed as ${actionType} for ${user.username}'s account.`);
+    amountInput.value = '';
+    fetchUsers(); // Refresh the user list to reflect the updated balance
+  } catch (error) {
+    console.error('Error updating user:', error);
+  }
+});
+    window.verifyUser = async (userId) => {
+      try {
+        const userRef = doc(db, 'users', userId);
+        await updateDoc(userRef, { verified: true });
+        alert('User verified successfully.');
+        fetchUsers();
+      } catch (error) {
+        console.error('Error verifying user:', error);
+      }
+    };
+
+    // Delete user
+    window.deleteUser = async (userId) => {
+      if (confirm('Are you sure you want to delete this user?')) {
+        try {
+          await deleteDoc(doc(db, 'users', userId));
+          alert('User deleted successfully.');
+          fetchUsers();
+        } catch (error) {
+          console.error('Error deleting user:', error);
+        }
+      }
+    };
+  </script>
+</body>
+</html>

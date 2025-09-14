@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Tailwind CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css" />
+  <style>
+    /* Animation for the signal icon */
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+    .signal-icon {
+      animation: bounce 1.5s infinite;
+    }
+  </style>
+
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+    (function () {
+      var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+      s1.async = true;
+      s1.src = 'https://embed.tawk.to/67d5c0ffb79f74190dcb9ccb/1imdfjpfv';
+      s1.charset = 'UTF-8';
+      s1.setAttribute('crossorigin', '*');
+      s0.parentNode.insertBefore(s1, s0);
+    })();
+  </script>
+  <!--End of Tawk.to Script-->
+</head>
+<body class="bg-gray-900">
+  <!-- Sidebar -->
+  <span class="fixed text-white text-4xl top-5 left-4 cursor-pointer z-30" onclick="openSidebar()">
+    <i class="bi bi-filter-left px-2 bg-gray-900 rounded-md"></i>
+  </span>
+  <div class="sidebar fixed top-0 bottom-0 lg:left-0 p-2 w-[300px] overflow-y-auto text-center bg-gray-800 z-20">
+    <div class="text-gray-100 text-xl">
+      <div class="p-2.5 mt-1 flex items-center">
+        <i class="bi bi-app-indicator px-2 py-1 rounded-md bg-blue-600"></i>
+        <i class="bi bi-x cursor-pointer ml-28 lg:hidden text-4xl" onclick="openSidebar()"></i>
+      </div>
+      <div class="my-2 bg-gray-600 h-[1px]"></div>
+    </div>
+    <div class="p-2.5 flex items-center rounded-md px-4 duration-300 cursor-pointer bg-gray-700 text-white">
+      <i class="bi bi-search text-sm"></i>
+      <input type="text" placeholder="Search" class="text-[15px] ml-4 w-full bg-transparent focus:outline-none" />
+    </div>
+
+    <a href="/dashboard.html">
+      <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white">
+        <i class="bi bi-house-door-fill"></i>
+        <span class="text-[15px] ml-4 text-gray-200 font-bold">Home</span>
+      </div>
+    </a>
+
+    <a href="/trade.html" target="_blank">
+      <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white">
+        <i class="bi bi-bar-chart"></i>
+        <span class="text-[15px] ml-4 text-gray-200 font-bold">Trading</span>
+      </div>
+    </a>
+
+    <div class="my-4 bg-gray-600 h-[1px]"></div>
+    <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white" onclick="dropdown()">
+      <i class="bi bi-wallet"></i>
+      <div class="flex justify-between w-full items-center">
+        <span class="text-[15px] ml-4 text-gray-200 font-bold">Wallet</span>
+        <span class="text-sm rotate-180" id="arrow">
+          <i class="bi bi-chevron-down"></i>
+        </span>
+      </div>
+    </div>
+
+    <a href="/wallet.html">
+      <div class="text-left text-sm mt-2 w-4/5 mx-auto text-gray-200 font-bold" id="submenu">
+        <h1 class="cursor-pointer p-2 hover:bg-blue-600 rounded-md mt-1">Deposit</h1>
+        <h1 class="cursor-pointer p-2 hover:bg-blue-600 rounded-md mt-1">Withdraw</h1>
+      </div>
+    </a>
+
+    <a href="/invest.html">
+      <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white">
+        <i class="bi bi-stack"></i>
+        <span class="text-[15px] ml-4 text-gray-200 font-bold">Invest</span>
+      </div>
+    </a>
+
+    <a href="/borrow.html">
+      <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white">
+        <i class="bi bi-cash-coin"></i>
+        <span class="text-[15px] ml-4 text-gray-200 font-bold">Borrow</span>
+      </div>
+    </a>
+
+    <a href="/signal.html">
+      <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white">
+        <i class="bi bi-signal"></i>
+        <span class="text-[15px] ml-4 text-gray-200 font-bold">Signal</span>
+      </div>
+    </a>
+
+    <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white">
+      <a href="/">
+        <i class="bi bi-box-arrow-in-right"></i>
+        <span class="text-[15px] ml-4 text-gray-200 font-bold">Logout</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="ml-0 lg:ml-60 p-4">
+    <!-- Signal Group Plans Section -->
+    <section class="flex items-center justify-center h-screen">
+      <div class="text-center">
+        <h1 class="text-6xl font-bold text-white">Join Our Signal Group</h1>
+        <p class="text-xl text-gray-400 mt-4">Choose a plan to get started:</p>
+        <div class="mt-8">
+          <i class="bi bi-signal text-6xl text-green-600 signal-icon"></i>
+        </div>
+
+        <!-- Plans -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- VIP Plan -->
+          <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+            <h2 class="text-2xl font-bold text-white">VIP Plan</h2>
+            <p class="text-gray-400 mt-2">$100</p>
+            <button
+              onclick="openPaymentModal('VIP', 100)"
+              class="mt-4 w-full px-4 py-2 bg-blue-600 text-white font-bold rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              Select VIP Plan
+            </button>
+          </div>
+
+          <!-- Lower Plan -->
+          <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+            <h2 class="text-2xl font-bold text-white">Lower Plan</h2>
+            <p class="text-gray-400 mt-2">$50</p>
+            <button
+              onclick="openPaymentModal('Lower', 50)"
+              class="mt-4 w-full px-4 py-2 bg-blue-600 text-white font-bold rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              Select Lower Plan
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Payment Modal -->
+  <div id="paymentModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-gray-800 p-8 rounded-lg shadow-lg w-96">
+      <h2 id="planTitle" class="text-2xl font-bold text-white"></h2>
+      <p id="planPrice" class="text-gray-400 mt-2"></p>
+
+      <!-- Wallet Addresses -->
+      <div class="mt-6">
+        <p class="text-gray-300">Send payment to one of the following addresses:</p>
+        <div class="mt-4">
+          <p class="text-gray-400">ETH Address:</p>
+          <p id="ethAddress" class="text-white font-mono text-sm">0xf37e646602DdAe17D9E1D6EAd281Eb9b46058f30</p>
+          <button
+            onclick="copyToClipboard('ethAddress')"
+            class="mt-2 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none"
+          >
+            Copy ETH Address
+          </button>
+        </div>
+        <div class="mt-4">
+          <p class="text-gray-400">BTC Address:</p>
+          <p id="btcAddress" class="text-white font-mono text-sm">bc1qk2mnyuy8dnktq4dcwej95u5tnq9pwmp025dqgf</p>
+          <button
+            onclick="copyToClipboard('btcAddress')"
+            class="mt-2 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none"
+          >
+            Copy BTC Address
+          </button>
+        </div>
+      </div>
+
+      <!-- I Have Paid Button -->
+      <div class="mt-6">
+        <button
+          onclick="confirmPayment()"
+          class="w-full px-4 py-2 bg-green-600 text-white font-bold rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500"
+        >
+          I Have Paid
+        </button>
+      </div>
+
+      <!-- Close Modal Button -->
+      <div class="mt-4">
+        <button
+          onclick="closePaymentModal()"
+          class="w-full px-4 py-2 bg-gray-600 text-white font-bold rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Message -->
+  <div id="confirmationMessage" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-gray-800 p-8 rounded-lg shadow-lg w-96 text-center">
+      <h2 class="text-2xl font-bold text-white">Payment Confirmation</h2>
+      <p class="text-gray-300 mt-4">Your payment has been received. An admin will confirm your subscription shortly.</p>
+      <button
+        onclick="closeConfirmationMessage()"
+        class="mt-6 px-4 py-2 bg-blue-600 text-white font-bold rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      >
+        Close
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Toggle sidebar for mobile
+    function openSidebar() {
+      document.querySelector(".sidebar").classList.toggle("hidden");
+    }
+
+    // Toggle dropdown for wallet
+    function dropdown() {
+      document.querySelector("#submenu").classList.toggle("hidden");
+      document.querySelector("#arrow").classList.toggle("rotate-0");
+    }
+
+    // Open payment modal
+    function openPaymentModal(plan, price) {
+      document.getElementById("planTitle").textContent = `${plan} Plan`;
+      document.getElementById("planPrice").textContent = `Price: $${price}`;
+      document.getElementById("paymentModal").classList.remove("hidden");
+    }
+
+    // Close payment modal
+    function closePaymentModal() {
+      document.getElementById("paymentModal").classList.add("hidden");
+    }
+
+    // Copy wallet address to clipboard
+    function copyToClipboard(elementId) {
+      const text = document.getElementById(elementId).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Copied to clipboard!");
+      });
+    }
+
+    // Confirm payment
+    function confirmPayment() {
+      closePaymentModal();
+      document.getElementById("confirmationMessage").classList.remove("hidden");
+    }
+
+    // Close confirmation message
+    function closeConfirmationMessage() {
+      document.getElementById("confirmationMessage").classList.add("hidden");
+    }
+  </script>
+</body>
+</html>

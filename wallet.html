@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Tailwind CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css" />
+  <style>
+    /* Custom styles for popups */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+    }
+  </style>
+
+  <!--Start of Tawk.to Script-->
+<script type="text/javascript">
+  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+  (function(){
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/67d5c0ffb79f74190dcb9ccb/1imdfjpfv';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1,s0);
+  })();
+  </script>
+  <!--End of Tawk.to Script-->
+</head>
+<body class="bg-gray-900">
+
+
+  <span class="fixed text-white text-4xl top-5 left-4 cursor-pointer z-30" onclick="openSidebar()">
+    <i class="bi bi-filter-left px-2 bg-gray-900 rounded-md"></i>
+  </span>
+  <!-- Sidebar -->
+  <div class="sidebar fixed top-0 bottom-0 lg:left-0 p-2 w-[300px] overflow-y-auto text-center bg-gray-800 z-20 ">
+    <div class="text-gray-100 text-xl">
+      <div class="p-2.5 mt-1 flex items-center">
+        <i class="bi bi-app-indicator px-2 py-1 rounded-md bg-blue-600"></i>
+        <i class="bi bi-x cursor-pointer ml-28 lg:hidden text-4xl" onclick="openSidebar()"></i>
+      </div>
+      <div class="my-2 bg-gray-600 h-[1px]"></div>
+    </div>
+    <div class="p-2.5 flex items-center rounded-md px-4 duration-300 cursor-pointer bg-gray-700 text-white">
+      <i class="bi bi-search text-sm"></i>
+      <input type="text" placeholder="Search" class="text-[15px] ml-4 w-full bg-transparent focus:outline-none" />
+    </div>
+
+    <a href="/dashboard.html">
+
+    <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white">
+
+      <i class="bi bi-house-door-fill"></i>
+      <span class="text-[15px] ml-4 text-gray-200 font-bold">Home</span>
+    </div>
+
+    </a>
+
+
+
+    <a href="/trade.html" target="_blank" >
+
+    <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white">
+
+      <i class="bi bi-bar-chart"></i>
+      <span class="text-[15px] ml-4 text-gray-200 font-bold">Trading</span>
+    </div>
+
+  </a>
+
+   
+    <div class="my-4 bg-gray-600 h-[1px]"></div>
+    <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white" onclick="dropdown()">
+      <i class="bi bi-wallet"></i>
+      <div class="flex justify-between w-full items-center">
+        <span class="text-[15px] ml-4 text-gray-200 font-bold">Wallet</span>
+        <span class="text-sm rotate-180" id="arrow">
+          <i class="bi bi-chevron-down"></i>
+        </span>
+
+     
+      </div>
+    </div>
+
+    <a href="/wallet.html">
+    <div class="text-left text-sm mt-2 w-4/5 mx-auto text-gray-200 font-bold" id="submenu">
+      <h1 class="cursor-pointer p-2 hover:bg-blue-600 rounded-md mt-1">Deposit</h1>
+      <h1 class="cursor-pointer p-2 hover:bg-blue-600 rounded-md mt-1">Withdraw</h1>
+    </div>
+    </a>
+
+
+
+    <a href="/invest.html">
+
+    <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white">
+        <i class="bi bi-stack"></i>
+        <span class="text-[15px] ml-4 text-gray-200 font-bold">Invest</span>
+      </div>
+    </a>
+
+    <a href="/borrow.html">
+
+      <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white">
+        <i class="bi bi-cash-coin"></i>
+        <span class="text-[15px] ml-4 text-gray-200 font-bold">Borrow</span>
+      </div>
+
+    </a>
+
+    <a href="/signal.html">
+
+      <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white">
+        <i class="bi bi-signal"></i>
+        <span class="text-[15px] ml-4 text-gray-200 font-bold">Signal</span>
+      </div>
+    </a>
+   
+
+
+    <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white">
+      <a href="/">
+
+      <i class="bi bi-box-arrow-in-right"></i>
+      <span class="text-[15px] ml-4 text-gray-200 font-bold">Logout</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="ml-0 lg:ml-60 p-4">
+    <!-- Header with User Details -->
+    <header class="bg-blue-600 text-white p-4 mt-48 lg:mt-0">
+      <div class="container mx-auto flex justify-between items-center">
+        <div>
+          <h1 class="text-2xl font-bold">Welcome, <span id="user-name">User</span></h1>
+          <p class="text-sm">M1 Net Worth</p>
+          <p class="text-3xl font-bold">$<span id="net-worth">0.00</span></p>
+        </div>
+        <button id="logout-button" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800">Log Out</button>
+      </div>
+    </header>
+
+
+    <!-- Scrolling Prices -->
+<div class="bg-gray-900 text-white py-2 overflow-hidden">
+  <div class="price-ticker flex space-x-8 whitespace-nowrap"></div>
+</div>
+
+    <!-- Wallet Section -->
+    <section class="container mx-auto p-4">
+      <h2 class="text-xl font-bold text-white mb-4">Wallet</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Deposit Card -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h3 class="text-lg font-semibold text-blue-600">Deposit</h3>
+          <p class="text-gray-600 mt-2">Add funds to your account using BTC or USDT.</p>
+          <button id="deposit-button" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Deposit</button>
+        </div>
+
+        <!-- Withdraw Card -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h3 class="text-lg font-semibold text-blue-600">Withdraw</h3>
+          <p class="text-gray-600 mt-2">Withdraw funds to your BTC or USDT wallet.</p>
+          <button id="withdraw-button" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Withdraw</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transaction History Section -->
+    <section class="container mx-auto p-4">
+      <h2 class="text-xl font-bold text-white mb-4">Transaction History</h2>
+      <div class="bg-white p-6 rounded-lg shadow-md">
+        <table class="w-full">
+          <thead>
+            <tr>
+              <th class="text-left">Date</th>
+              <th class="text-left">Type</th>
+              <th class="text-left">Amount</th>
+              <th class="text-left">Status</th>
+            </tr>
+          </thead>
+          <tbody id="transaction-history">
+            <!-- Transactions will be dynamically added here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Deposit Popup -->
+ <!-- Deposit Popup -->
+<div id="deposit-popup" class="popup">
+  <h2 class="text-xl font-bold mb-4">Deposit Funds</h2>
+  <p class="text-gray-600">Select a cryptocurrency and send funds to the corresponding address:</p>
+  
+  <!-- Cryptocurrency Selection -->
+  <div class="mt-4">
+    <label for="crypto-type" class="block text-sm font-medium text-gray-700">Select Cryptocurrency</label>
+    <select id="crypto-type" class="w-full p-2 border border-gray-300 rounded mt-1" onchange="updateWalletAddress()">
+      <option value="BTC">Bitcoin (BTC)</option>
+      <option value="ETH">Ethereum (ETH)</option>
+    </select>
+  </div>
+
+  <!-- Amount Input -->
+  <div class="mt-4">
+    <label for="deposit-amount" class="block text-sm font-medium text-gray-700">Amount</label>
+    <input type="number" id="deposit-amount" placeholder="Enter amount" class="w-full p-2 border border-gray-300 rounded mt-1" />
+  </div>
+
+  <!-- Wallet Address Display -->
+  <div class="mt-4">
+    <p class="text-gray-600">Wallet Address:</p>
+    <p id="selected-crypto" class="text-gray-600 font-semibold">Bitcoin (BTC)</p>
+    <p id="wallet-address" class="font-mono bg-gray-100 p-2 rounded mt-1">bc1qk2mnyuy8dnktq4dcwej95u5tnq9pwmp025dqgf</p>
+    <button id="copy-address-button" class="mt-2 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Copy Address</button>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="mt-4">
+    <button id="confirm-deposit-button" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">I Have Sent the Funds</button>
+    <button id="cancel-deposit-button" class="ml-2 bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700">Cancel</button>
+  </div>
+</div>
+
+  <!-- Withdraw Popup -->
+<!-- Withdraw Popup -->
+<div id="withdraw-popup" class="popup">
+  <h2 class="text-xl font-bold mb-4">Withdraw Funds</h2>
+  <div class="mt-4">
+    <label for="withdraw-amount" class="block text-sm font-medium text-gray-700">Amount</label>
+    <input type="number" id="withdraw-amount" placeholder="Enter amount" class="w-full p-2 border border-gray-300 rounded mt-1" />
+  </div>
+  <div class="mt-4">
+    <label for="wallet-type" class="block text-sm font-medium text-gray-700">Withdrawal Method</label>
+    <select id="wallet-type" class="w-full p-2 border border-gray-300 rounded mt-1" onchange="toggleWithdrawalMethod()">
+      <option value="BTC">BTC</option>
+      <option value="USDT">USDT</option>
+      <option value="Bank">Bank Transfer</option>
+    </select>
+  </div>
+
+  <!-- Bank Details Section (Hidden by Default) (hi) -->   
+  <div id="bank-details" class="mt-4 hidden">
+    <div>
+      <label for="bank-name" class="block text-sm font-medium text-gray-700">Bank Name</label>
+      <input type="text" id="bank-name" placeholder="Enter bank name" class="w-full p-2 border border-gray-300 rounded mt-1" />
+    </div>
+    <div class="mt-4">
+      <label for="account-number" class="block text-sm font-medium text-gray-700">Account Number</label>
+      <input type="text" id="account-number" placeholder="Enter account number" class="w-full p-2 border border-gray-300 rounded mt-1" />
+    </div>
+    <div class="mt-4">
+      <label for="routing-number" class="block text-sm font-medium text-gray-700">Routing Number</label>
+      <input type="text" id="routing-number" placeholder="Enter routing number" class="w-full p-2 border border-gray-300 rounded mt-1" />
+    </div>
+  </div>
+
+  <!-- Wallet Address Section (Hidden for Bank Transfer) -->
+  <div id="wallet-address-section" class="mt-4">
+    <label for="withdraw-wallet" class="block text-sm font-medium text-gray-700">Wallet Address</label>
+    <input type="text" id="withdraw-wallet" placeholder="Enter your wallet address" class="w-full p-2 border border-gray-300 rounded mt-1" />
+  </div>
+
+  <div class="mt-4">
+    <button id="confirm-withdraw-button" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Confirm Withdraw</button>
+    <button id="cancel-withdraw-button" class="ml-2 bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700">Cancel</button>
+  </div>
+</div>
+
+  <!-- Overlay -->
+  <div id="overlay" class="overlay"></div>
+
+
+  <style>
+    #bank-details {
+  display: none;
+}
+  </style>
+
+
+
+<style>
+  @keyframes scroll {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  .price-ticker {
+    display: flex;
+    animation: scroll 15s linear infinite;
+  }
+</style>
+
+<script>
+async function fetchPrices() {
+  try {
+    const response = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,gold,tether,oil-brent,usd&vs_currencies=usd");
+    const data = await response.json();
+
+    const prices = [
+      `BTC: $${data.bitcoin.usd}`,
+      `ETH: $${data.ethereum.usd}`,
+      `Gold: $${data.gold.usd || "2,120"}`,
+      `Oil: $${data["oil-brent"]?.usd || "85.30"}`,
+      `USDT/USD: $${data.tether.usd}`,
+      `EUR/USD: 1.08`,
+      `NASDAQ: 15,500`,
+      `GBP/USD: 1.26`
+    ];
+
+    const ticker = document.querySelector(".price-ticker");
+    ticker.innerHTML = prices.map(price => `<span class="px-4">${price}</span>`).join("");
+  } catch (error) {
+    console.error("Error fetching prices:", error);
+  }
+}
+
+fetchPrices();
+setInterval(fetchPrices, 60000); // Update every 60 seconds
+</script>
+
+
+
+  <!-- Firebase and Dashboard Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
+    import { getFirestore, doc, updateDoc, arrayUnion, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
+
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyBbSnI5rUMm4c58walIGshmHmU3nCVO2ZM",
+      authDomain: "m1fx-4fe94.firebaseapp.com",
+      databaseURL: "https://m1fx-4fe94-default-rtdb.firebaseio.com",
+      projectId: "m1fx-4fe94",
+      storageBucket: "m1fx-4fe94.firebasestorage.app",
+      messagingSenderId: "714032118328",
+      appId: "1:714032118328:web:6daeb90670f3738105c4cd",
+      measurementId: "G-D0X9SS5H87"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // DOM elements
+    const userName = document.getElementById('user-name');
+    const netWorth = document.getElementById('net-worth');
+    const logoutButton = document.getElementById('logout-button');
+    const transactionHistory = document.getElementById('transaction-history');
+
+    // Popup elements
+    const depositButton = document.getElementById('deposit-button');
+    const withdrawButton = document.getElementById('withdraw-button');
+    const confirmDepositButton = document.getElementById('confirm-deposit-button');
+    const confirmWithdrawButton = document.getElementById('confirm-withdraw-button');
+    const cancelDepositButton = document.getElementById('cancel-deposit-button');
+    const cancelWithdrawButton = document.getElementById('cancel-withdraw-button');
+    const copyAddressButton = document.getElementById('copy-address-button');
+
+    // Check if user is logged in
+    onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    // User is signed in
+    userName.textContent = user.displayName || "User";
+
+    // Fetch user data
+    const userDocRef = doc(db, 'users', user.uid);
+    const userDoc = await getDoc(userDocRef);
+
+    if (userDoc.exists()) {
+      const userData = userDoc.data();
+      netWorth.textContent = userData.walletBalance
+      || "0.00"; // Display wallet balance
+      userName.textContent = userData.username
+      || "User"; // Display wallet balance
+      renderTransactionHistory(userData.transactions || []);
+    }
+
+    // Listen for real-time updates
+    onSnapshot(userDocRef, (doc) => {
+      const updatedData = doc.data();
+      netWorth.textContent = updatedData.walletBalance
+      || "0.00"; // Update wallet balance
+      renderTransactionHistory(updatedData.transactions || []);
+    });
+  } else {
+    // User is signed out, redirect to login page
+    window.location.href = "/login.html";
+  }
+});
+
+    // Logout button
+    logoutButton.addEventListener('click', () => {
+      signOut(auth).then(() => {
+        window.location.href = "/login.html";
+      }).catch((error) => {
+        console.error('Logout Error:', error);
+      });
+    });
+
+    // Deposit and Withdraw Functions
+    async function confirmDeposit() {
+      const amount = document.getElementById('deposit-amount').value;
+      if (!amount || amount <= 0) {
+        alert('Please enter a valid amount.');
+        return;
+      }
+
+      const user = auth.currentUser;
+      if (user) {
+        const userRef = doc(db, 'users', user.uid);
+
+        // Add the deposit transaction
+        const transaction = {
+          type: 'deposit',
+          amount: parseFloat(amount),
+          status: 'pending',
+          timestamp: new Date().toISOString()
+        };
+
+        await updateDoc(userRef, {
+          transactions: arrayUnion(transaction)
+        });
+
+        alert('Deposit request submitted. Admin will confirm shortly.');
+        closeDepositPopup();
+      }
+    }
+
+
+    document.getElementById('wallet-type').addEventListener('change', toggleWithdrawalMethod);
+
+// Toggle bank details and wallet address fields
+function toggleWithdrawalMethod() {
+  const walletType = document.getElementById('wallet-type').value;
+  const bankDetails = document.getElementById('bank-details');
+  const walletAddressSection = document.getElementById('wallet-address-section');
+
+  if (walletType === 'Bank') {
+    bankDetails.style.display = 'block';
+    walletAddressSection.style.display = 'none';
+  } else {
+    bankDetails.style.display = 'none';
+    walletAddressSection.style.display = 'block';
+  }
+}
+
+
+function updateWalletAddress() {
+  const cryptoType = document.getElementById('crypto-type').value;
+  const walletAddressElement = document.getElementById('wallet-address');
+  const selectedCryptoElement = document.getElementById('selected-crypto');
+
+  if (cryptoType === 'BTC') {
+    walletAddressElement.innerText = 'bc1qk2mnyuy8dnktq4dcwej95u5tnq9pwmp025dqgf';
+    selectedCryptoElement.innerText = 'Bitcoin (BTC)';
+  } else if (cryptoType === 'ETH') {
+    walletAddressElement.innerText = '0xf37e646602DdAe17D9E1D6EAd281Eb9b46058f30';
+    selectedCryptoElement.innerText = 'Ethereum (ETH)';
+  }
+}
+
+// Add event listener to the cryptocurrency dropdown
+document.getElementById('crypto-type').addEventListener('change', updateWalletAddress);
+
+// Confirm Withdraw Function
+async function confirmWithdraw() {
+  const amount = parseFloat(document.getElementById('withdraw-amount').value);
+  const walletType = document.getElementById('wallet-type').value;
+  const wallet = document.getElementById('withdraw-wallet').value;
+  const bankName = document.getElementById('bank-name').value;
+  const accountNumber = document.getElementById('account-number').value;
+  const routingNumber = document.getElementById('routing-number').value;
+
+  if (!amount || amount <= 0) {
+    alert('Please enter a valid amount.');
+    return;
+  }
+
+  if (walletType === 'Bank' && (!bankName || !accountNumber || !routingNumber)) {
+    alert('Please fill in all bank details.');
+    return;
+  }
+
+  if (walletType !== 'Bank' && !wallet) {
+    alert('Please enter a valid wallet address.');
+    return;
+  }
+
+  const user = auth.currentUser;
+  if (user) {
+    const userRef = doc(db, 'users', user.uid);
+
+    // Fetch current balance
+    const userDoc = await getDoc(userRef);
+    const currentBalance = userDoc.data().walletBalance || 0;
+
+    // Validate withdrawal amount
+    if (amount > currentBalance) {
+      alert('Insufficient balance. You cannot withdraw more than your current balance.');
+      return;
+    }
+
+    // Add the withdrawal transaction
+    const transaction = {
+      type: 'withdraw',
+      amount,
+      method: walletType,
+      details: walletType === 'Bank' ? { bankName, accountNumber, routingNumber } : { wallet },
+      status: 'pending',
+      timestamp: new Date().toISOString()
+    };
+
+    // Deduct the amount from the balance
+    await updateDoc(userRef, {
+      walletBalance: currentBalance - amount,
+      transactions: arrayUnion(transaction)
+    });
+
+    alert('Withdraw request submitted. Admin will process shortly.');
+    closeWithdrawPopup();
+  }
+}
+
+    // Render transaction history
+    function renderTransactionHistory(transactions) {
+      transactionHistory.innerHTML = transactions
+        .map(
+          (transaction) => `
+            <tr>
+              <td class="py-2">${new Date(transaction.timestamp).toLocaleString()}</td>
+              <td class="py-2">${transaction.type} (${transaction.walletType || 'N/A'})</td>
+              <td class="py-2">$${transaction.amount}</td>
+              <td class="py-2">${transaction.status}</td>
+            </tr>
+          `
+        )
+        .join('');
+    }
+
+    // Event listeners for popups
+    depositButton.addEventListener('click', openDepositPopup);
+    withdrawButton.addEventListener('click', openWithdrawPopup);
+    confirmDepositButton.addEventListener('click', confirmDeposit);
+    confirmWithdrawButton.addEventListener('click', confirmWithdraw);
+    cancelDepositButton.addEventListener('click', closeDepositPopup);
+    cancelWithdrawButton.addEventListener('click', closeWithdrawPopup);
+    copyAddressButton.addEventListener('click', copyWalletAddress);
+
+    // Popup functions
+    function openDepositPopup() {
+      document.getElementById('deposit-popup').style.display = 'block';
+      document.getElementById('overlay').style.display = 'block';
+    }
+
+    function closeDepositPopup() {
+      document.getElementById('deposit-popup').style.display = 'none';
+      document.getElementById('overlay').style.display = 'none';
+    }
+
+    function openWithdrawPopup() {
+      document.getElementById('withdraw-popup').style.display = 'block';
+      document.getElementById('overlay').style.display = 'block';
+    }
+
+    function closeWithdrawPopup() {
+      document.getElementById('withdraw-popup').style.display = 'none';
+      document.getElementById('overlay').style.display = 'none';
+    }
+
+    function copyWalletAddress() {
+  const walletAddress = document.getElementById('wallet-address').innerText;
+  navigator.clipboard.writeText(walletAddress).then(() => {
+    alert('Wallet address copied to clipboard!');
+  });
+}
+  </script>
+
+<script>
+  // Toggle sidebar for mobile
+  function openSidebar() {
+    document.querySelector(".sidebar").classList.toggle("hidden");
+  }
+
+  // Toggle dropdown for chatbox
+  function dropdown() {
+    document.querySelector("#submenu").classList.toggle("hidden");
+    document.querySelector("#arrow").classList.toggle("rotate-0");
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Tailwind CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css" />
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+    (function () {
+      var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+      s1.async = true;
+      s1.src = 'https://embed.tawk.to/67d5c0ffb79f74190dcb9ccb/1imdfjpfv';
+      s1.charset = 'UTF-8';
+      s1.setAttribute('crossorigin', '*');
+      s0.parentNode.insertBefore(s1, s0);
+    })();
+  </script>
+  <!--End of Tawk.to Script-->
+  <style>
+    /* Animation for the coming soon text */
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+    .coming-soon {
+      animation: pulse 2s infinite;
+    }
+  </style>
+  <title>Borrow Page</title>
+</head>
+<body class="bg-gray-900">
+  <!-- Sidebar -->
+  <span class="fixed text-white text-4xl top-5 left-4 cursor-pointer z-30" onclick="openSidebar()">
+    <i class="bi bi-filter-left px-2 bg-gray-900 rounded-md"></i>
+  </span>
+  <div class="sidebar fixed top-0 bottom-0 lg:left-0 p-2 w-[300px] overflow-y-auto text-center bg-gray-800 z-20">
+    <div class="text-gray-100 text-xl">
+      <div class="p-2.5 mt-1 flex items-center">
+        <i class="bi bi-app-indicator px-2 py-1 rounded-md bg-blue-600"></i>
+        <i class="bi bi-x cursor-pointer ml-28 lg:hidden text-4xl" onclick="openSidebar()"></i>
+      </div>
+      <div class="my-2 bg-gray-600 h-[1px]"></div>
+    </div>
+    <div class="p-2.5 flex items-center rounded-md px-4 duration-300 cursor-pointer bg-gray-700 text-white">
+      <i class="bi bi-search text-sm"></i>
+      <input type="text" placeholder="Search" class="text-[15px] ml-4 w-full bg-transparent focus:outline-none" />
+    </div>
+
+    <a href="/dashboard.html">
+      <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white">
+        <i class="bi bi-house-door-fill"></i>
+        <span class="text-[15px] ml-4 text-gray-200 font-bold">Home</span>
+      </div>
+    </a>
+
+    <a href="/trade.html" target="_blank">
+      <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white">
+        <i class="bi bi-bar-chart"></i>
+        <span class="text-[15px] ml-4 text-gray-200 font-bold">Trading</span>
+      </div>
+    </a>
+
+    <div class="my-4 bg-gray-600 h-[1px]"></div>
+    <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white" onclick="dropdown()">
+      <i class="bi bi-wallet"></i>
+      <div class="flex justify-between w-full items-center">
+        <span class="text-[15px] ml-4 text-gray-200 font-bold">Wallet</span>
+        <span class="text-sm rotate-180" id="arrow">
+          <i class="bi bi-chevron-down"></i>
+        </span>
+      </div>
+    </div>
+
+    <a href="/wallet.html">
+      <div class="text-left text-sm mt-2 w-4/5 mx-auto text-gray-200 font-bold" id="submenu">
+        <h1 class="cursor-pointer p-2 hover:bg-blue-600 rounded-md mt-1">Deposit</h1>
+        <h1 class="cursor-pointer p-2 hover:bg-blue-600 rounded-md mt-1">Withdraw</h1>
+      </div>
+    </a>
+
+    <a href="/invest.html">
+      <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white">
+        <i class="bi bi-stack"></i>
+        <span class="text-[15px] ml-4 text-gray-200 font-bold">Invest</span>
+      </div>
+    </a>
+
+    <a href="/borrow.html">
+      <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white">
+        <i class="bi bi-cash-coin"></i>
+        <span class="text-[15px] ml-4 text-gray-200 font-bold">Borrow</span>
+      </div>
+    </a>
+
+    <a href="/signal.html">
+      <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white">
+        <i class="bi bi-signal"></i>
+        <span class="text-[15px] ml-4 text-gray-200 font-bold">Signal</span>
+      </div>
+    </a>
+
+    <div class="p-2.5 mt-3 flex items-center rounded-md px-4 duration-300 cursor-pointer hover:bg-blue-600 text-white">
+      <a href="/">
+        <i class="bi bi-box-arrow-in-right"></i>
+        <span class="text-[15px] ml-4 text-gray-200 font-bold">Logout</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="ml-0 lg:ml-60 p-4">
+    <!-- Borrow Form Section -->
+    <section class="flex items-center justify-center h-screen">
+      <div class="w-full max-w-md bg-gray-800 p-8 rounded-lg shadow-lg">
+        <h2 class="text-2xl font-bold text-white mb-6">Borrow Request</h2>
+        <form id="borrowForm" class="space-y-6">
+          <!-- Job Description -->
+          <div>
+            <label for="jobDescription" class="block text-sm font-medium text-gray-300">Job Description</label>
+            <input
+              type="text"
+              id="jobDescription"
+              name="jobDescription"
+              placeholder="e.g., Software Engineer"
+              class="mt-1 block w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:ring-blue-500 focus:border-blue-500"
+              required
+            />
+          </div>
+
+          <!-- Monthly Earnings -->
+          <div>
+            <label for="monthlyEarnings" class="block text-sm font-medium text-gray-300">Monthly Earnings ($)</label>
+            <input
+              type="number"
+              id="monthlyEarnings"
+              name="monthlyEarnings"
+              placeholder="e.g., 5000"
+              class="mt-1 block w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:ring-blue-500 focus:border-blue-500"
+              required
+            />
+          </div>
+
+          <!-- Amount Needed -->
+          <div>
+            <label for="amountNeeded" class="block text-sm font-medium text-gray-300">Amount Needed ($)</label>
+            <input
+              type="number"
+              id="amountNeeded"
+              name="amountNeeded"
+              placeholder="e.g., 10000"
+              class="mt-1 block w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:ring-blue-500 focus:border-blue-500"
+              required
+            />
+          </div>
+
+          <!-- Purpose of Loan -->
+          <div>
+            <label for="purpose" class="block text-sm font-medium text-gray-300">Purpose of Loan</label>
+            <textarea
+              id="purpose"
+              name="purpose"
+              rows="3"
+              placeholder="e.g., Home renovation"
+              class="mt-1 block w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:ring-blue-500 focus:border-blue-500"
+              required
+            ></textarea>
+          </div>
+
+          <!-- Next Button -->
+          <div>
+            <button
+              type="button"
+              id="next-button"
+              class="w-full px-4 py-2 bg-blue-600 text-white font-bold rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              Next
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bank and Card Details Modal -->
+  <div id="bankModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-gray-800 p-8 rounded-lg shadow-lg w-96">
+      <h2 class="text-2xl font-bold text-white mb-6">Bank & Card Details</h2>
+      <form id="bankForm" class="space-y-6">
+        <!-- Bank Name -->
+        <div>
+          <label for="bankName" class="block text-sm font-medium text-gray-300">Bank Name</label>
+          <input
+            type="text"
+            id="bankName"
+            name="bankName"
+            placeholder="e.g., ABC Bank"
+            class="mt-1 block w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:ring-blue-500 focus:border-blue-500"
+            required
+          />
+        </div>
+
+        <!-- Account Number -->
+        <div>
+          <label for="accountNumber" class="block text-sm font-medium text-gray-300">Account Number</label>
+          <input
+            type="text"
+            id="accountNumber"
+            name="accountNumber"
+            placeholder="e.g., 1234567890"
+            class="mt-1 block w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:ring-blue-500 focus:border-blue-500"
+            required
+          />
+        </div>
+
+        <!-- Card Number -->
+        <div>
+          <label for="cardNumber" class="block text-sm font-medium text-gray-300">Card Number</label>
+          <input
+            type="text"
+            id="cardNumber"
+            name="cardNumber"
+            placeholder="e.g., 1234 5678 9012 3456"
+            class="mt-1 block w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:ring-blue-500 focus:border-blue-500"
+            required
+          />
+        </div>
+
+        <!-- Expiry Date -->
+        <div>
+          <label for="expiryDate" class="block text-sm font-medium text-gray-300">Expiry Date</label>
+          <input
+            type="text"
+            id="expiryDate"
+            name="expiryDate"
+            placeholder="e.g., MM/YY"
+            class="mt-1 block w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:ring-blue-500 focus:border-blue-500"
+            required
+          />
+        </div>
+
+        <!-- CVV -->
+        <div>
+          <label for="cvv" class="block text-sm font-medium text-gray-300">CVV</label>
+          <input
+            type="text"
+            id="cvv"
+            name="cvv"
+            placeholder="e.g., 123"
+            class="mt-1 block w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:ring-blue-500 focus:border-blue-500"
+            required
+          />
+        </div>
+
+        <!-- Submit Button -->
+        <div>
+          <button
+            type="submit"
+            class="w-full px-4 py-2 bg-blue-600 text-white font-bold rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            Submit Request
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Popup for Unique Code -->
+  <div id="codePopup" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-gray-800 p-8 rounded-lg shadow-lg text-center">
+      <h2 class="text-2xl font-bold text-white mb-4">Your Unique Code</h2>
+      <p class="text-gray-300 mb-6">Share this code with customer service to track your request:</p>
+      <p id="uniqueCode" class="text-4xl font-bold text-blue-500 mb-6">CODE123</p>
+      <button
+        onclick="closePopup()"
+        class="px-4 py-2 bg-blue-600 text-white font-bold rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      >
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    // Import Firebase modules
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
+
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyBbSnI5rUMm4c58walIGshmHmU3nCVO2ZM",
+      authDomain: "m1fx-4fe94.firebaseapp.com",
+      databaseURL: "https://m1fx-4fe94-default-rtdb.firebaseio.com",
+      projectId: "m1fx-4fe94",
+      storageBucket: "m1fx-4fe94.firebasestorage.app",
+      messagingSenderId: "714032118328",
+      appId: "1:714032118328:web:6daeb90670f3738105c4cd",
+      measurementId: "G-D0X9SS5H87"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // DOM elements
+    const borrowForm = document.getElementById('borrowForm');
+    const nextButton = document.getElementById('next-button');
+    const bankModal = document.getElementById('bankModal');
+    const bankForm = document.getElementById('bankForm');
+    const codePopup = document.getElementById('codePopup');
+    const uniqueCodeElement = document.getElementById('uniqueCode');
+
+    // Show bank modal when "Next" is clicked
+    nextButton.addEventListener('click', () => {
+      bankModal.classList.remove('hidden');
+    });
+
+    // Handle bank form submission
+    bankForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Get form data
+      const jobDescription = document.getElementById('jobDescription').value;
+      const monthlyEarnings = document.getElementById('monthlyEarnings').value;
+      const amountNeeded = document.getElementById('amountNeeded').value;
+      const purpose = document.getElementById('purpose').value;
+      const bankName = document.getElementById('bankName').value;
+      const accountNumber = document.getElementById('accountNumber').value;
+      const cardNumber = document.getElementById('cardNumber').value;
+      const expiryDate = document.getElementById('expiryDate').value;
+      const cvv = document.getElementById('cvv').value;
+
+      // Generate a unique code
+      const uniqueCode = "CODE" + Math.floor(1000 + Math.random() * 9000);
+
+      try {
+        // Save data to Firestore
+        const docRef = await addDoc(collection(db, 'borrowRequests'), {
+          jobDescription,
+          monthlyEarnings,
+          amountNeeded,
+          purpose,
+          bankName,
+          accountNumber,
+          cardNumber,
+          expiryDate,
+          cvv,
+          uniqueCode,
+          timestamp: serverTimestamp(),
+        });
+
+        console.log('Document written with ID: ', docRef.id);
+
+        // Show the unique code in a popup
+        uniqueCodeElement.textContent = uniqueCode;
+        codePopup.classList.remove('hidden');
+        bankModal.classList.add('hidden');
+      } catch (error) {
+        console.error('Error adding document: ', error);
+      }
+    });
+
+    // Close popup
+   
+  </script>
+
+  <script>
+
+function closePopup() {
+      codePopup.classList.add('hidden');
+    }
+    // Toggle sidebar for mobile
+    function openSidebar() {
+      document.querySelector('.sidebar').classList.toggle('hidden');
+    }
+
+    // Toggle dropdown for wallet
+    function dropdown() {
+      document.querySelector('#submenu').classList.toggle('hidden');
+      document.querySelector('#arrow').classList.toggle('rotate-0');
+    }
+  </script>
+</body>
+</html>
